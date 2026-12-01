@@ -1,3 +1,11 @@
 [gd_scene format=3 uid="uid://bgyr18xd801r8"]
 
+[ext_resource type="PackedScene" uid="uid://d1llrvl45oeo4" path="res://Assets/Scenes/Subs/bulb.tscn" id="1_jcja2"]
+
 [node name="Game" type="Node" unique_id=1502968165]
+
+[node name="Bulb" parent="." unique_id=1962023039 instance=ExtResource("1_jcja2")]
+offset_left = -264.00003
+offset_top = -327.0
+offset_right = 1016.0
+offset_bottom = 953.0
