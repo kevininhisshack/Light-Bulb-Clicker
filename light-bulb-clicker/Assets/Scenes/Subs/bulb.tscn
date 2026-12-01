@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d1llrvl45oeo4"]
 
-[ext_resource type="Texture2D" uid="uid://cy3p3sncv1035" path="res://Assets/Images/Sprites/Bulb off.png" id="1_jfrh6"]
-[ext_resource type="Texture2D" uid="uid://b6rafbeoo6cxd" path="res://Assets/Images/Sprites/Bulb on.png" id="2_0hxse"]
+[ext_resource type="Texture2D" uid="uid://38kqx887bnwo" path="res://Assets/Images/Sprites/Bulb off.png" id="1_jfrh6"]
+[ext_resource type="Texture2D" uid="uid://cya8khskdkaq4" path="res://Assets/Images/Sprites/Bulb on.png" id="2_0hxse"]
 [ext_resource type="Script" uid="uid://tka4onacy4oa" path="res://Assets/Scripts/bulb.gd" id="3_y1ekf"]
 
 [sub_resource type="Animation" id="Animation_jfrh6"]
@@ -42,6 +42,7 @@ _data = {
 }
 
 [node name="Bulb" type="TextureButton" unique_id=1962023039]
+clip_contents = true
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -49,16 +50,15 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -555.0
 offset_top = -229.0
-offset_right = 725.0
-offset_bottom = 1051.0
+offset_right = 213.0
+offset_bottom = 795.0
 grow_horizontal = 2
 grow_vertical = 2
 rotation = 0.5235988
-scale = Vector2(0.5, 0.5)
-pivot_offset = Vector2(282, 35)
+pivot_offset = Vector2(370, 20)
 offset_transform_enabled = true
-offset_transform_pivot = Vector2(57, 45)
 offset_transform_pivot_ratio = Vector2(0, 0)
+action_mode = 0
 texture_normal = ExtResource("1_jfrh6")
 texture_pressed = ExtResource("2_0hxse")
 flip_v = true
