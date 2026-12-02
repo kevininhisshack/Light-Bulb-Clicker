@@ -4,24 +4,16 @@
 
 [node name="Game" type="Node" unique_id=1502968165]
 
-[node name="Control" type="Control" parent="." unique_id=1034990101]
-layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Bulb" parent="Control" unique_id=1962023039 instance=ExtResource("1_jcja2")]
-layout_mode = 1
+[node name="Bulb" parent="." unique_id=1962023039 instance=ExtResource("1_jcja2")]
 offset_left = -347.0
 offset_top = -314.0
 offset_right = 933.0
 offset_bottom = 966.0
 scale = Vector2(0.5, 0.5)
+
+[connection signal="button_down" from="Bulb" to="Bulb" method="_on_button_down"]
+[connection signal="button_up" from="Bulb" to="Bulb" method="_on_button_up"]
+[connection signal="mouse_entered" from="Bulb" to="Bulb" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Bulb" to="Bulb" method="_on_mouse_exited"]
+[connection signal="pressed" from="Bulb" to="Bulb" method="_on_pressed"]
+[connection signal="toggled" from="Bulb" to="Bulb" method="_on_toggled"]
