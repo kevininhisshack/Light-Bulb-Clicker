@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://bgyr18xd801r8"]
 
 [ext_resource type="PackedScene" uid="uid://d1llrvl45oeo4" path="res://Assets/Scenes/Subs/bulb.tscn" id="1_jcja2"]
+[ext_resource type="Script" uid="uid://chtyq85k23qbo" path="res://Assets/Scripts/game.gd" id="1_xi5os"]
+[ext_resource type="PackedScene" uid="uid://ie7ywvh22a8n" path="res://Assets/Scenes/Subs/shop.tscn" id="3_3i1he"]
 
 [node name="Game" type="Node" unique_id=1502968165]
+script = ExtResource("1_xi5os")
 
 [node name="Bulb" parent="." unique_id=1962023039 instance=ExtResource("1_jcja2")]
 offset_left = -347.0
@@ -10,6 +13,8 @@ offset_top = -314.0
 offset_right = 933.0
 offset_bottom = 966.0
 scale = Vector2(0.5, 0.5)
+
+[node name="Shop" parent="." unique_id=685317737 instance=ExtResource("3_3i1he")]
 
 [connection signal="button_down" from="Bulb" to="Bulb" method="_on_button_down"]
 [connection signal="button_up" from="Bulb" to="Bulb" method="_on_button_up"]

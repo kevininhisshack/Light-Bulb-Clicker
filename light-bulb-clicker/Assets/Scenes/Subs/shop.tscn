@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://ie7ywvh22a8n"]
+
+[ext_resource type="Script" uid="uid://bneknevlgr1yb" path="res://Assets/Scripts/shop.gd" id="1_xgj36"]
+
+[sub_resource type="Animation" id="Animation_v745b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(550, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_xgj36"]
+resource_name = "slide in"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(550, 0), Vector2(10, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_5luvf"]
+resource_name = "slide out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(550, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5luvf"]
+_data = {
+&"RESET": SubResource("Animation_v745b"),
+&"slide in": SubResource("Animation_xgj36"),
+&"slide out": SubResource("Animation_5luvf")
+}
+
+[node name="Shop" type="Control" unique_id=685317737]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 550.0
+offset_right = 550.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xgj36")
+metadata/_edit_horizontal_guides_ = [652.0]
+
+[node name="Panel" type="Panel" parent="." unique_id=2074826461]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -550.0
+offset_top = -324.0
+offset_bottom = 324.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Shop Button" type="Button" parent="." unique_id=1485345975]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -99.0
+offset_top = -78.0
+offset_right = 24.998291
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 40
+text = "Shop"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2136846783]
+libraries/ = SubResource("AnimationLibrary_5luvf")
+
+[connection signal="pressed" from="Shop Button" to="." method="_on_shop_pressed"]
