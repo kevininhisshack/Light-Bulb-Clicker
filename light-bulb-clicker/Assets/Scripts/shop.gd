@@ -7,5 +7,5 @@ func _ready() -> void:
 
 func _on_shop_pressed() -> void:
 	displayed = not displayed
-	if (displayed == false) : $AnimationPlayer.play("slide in")
-	else : $AnimationPlayer.play("slide out")
+	if (displayed == false) : $AnimationPlayer.play("slide out")
+	else : $AnimationPlayer.play("slide in")
