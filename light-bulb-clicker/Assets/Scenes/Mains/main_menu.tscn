@@ -1,5 +1,72 @@
 [gd_scene format=3 uid="uid://d35np5hp48vfw"]
 
+[ext_resource type="Texture2D" uid="uid://cya8khskdkaq4" path="res://Assets/Images/Sprites/Bulb on.png" id="1_slseb"]
+[ext_resource type="Script" uid="uid://bf0e7g4y7wwkd" path="res://Assets/Scripts/main_menu.gd" id="1_vbskx"]
+[ext_resource type="Texture2D" uid="uid://38kqx887bnwo" path="res://Assets/Images/Sprites/Bulb off.png" id="2_vbskx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_slseb")
+}, {
+"duration": 8.0,
+"texture": ExtResource("2_vbskx")
+}, {
+"duration": 6.0,
+"texture": ExtResource("1_slseb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_vbskx")
+}, {
+"duration": 3.0,
+"texture": ExtResource("1_slseb")
+}, {
+"duration": 2.0,
+"texture": ExtResource("2_vbskx")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 12.0
+}]
+
+[sub_resource type="Animation" id="Animation_3vjrf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Menu Bulb:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.34906584]
+}
+
+[sub_resource type="Animation" id="Animation_qm0xw"]
+resource_name = "bulb idle"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Menu Bulb:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.17453292519943295, -0.17453292519943295]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fac22"]
+_data = {
+&"RESET": SubResource("Animation_3vjrf"),
+&"bulb idle": SubResource("Animation_qm0xw")
+}
+
 [node name="Main Menu" type="Control" unique_id=502732811]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +74,20 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_vbskx")
+
+[node name="Menu Bulb" type="AnimatedSprite2D" parent="." unique_id=1710062098]
+position = Vector2(587, 32)
+rotation = 0.34906584
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.5940534
+centered = false
+offset = Vector2(-370, -20)
+flip_v = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1407811004]
+libraries/ = SubResource("AnimationLibrary_fac22")
+autoplay = &"bulb idle"
