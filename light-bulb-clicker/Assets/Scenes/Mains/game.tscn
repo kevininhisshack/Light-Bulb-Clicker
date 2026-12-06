@@ -2,12 +2,52 @@
 
 [ext_resource type="PackedScene" uid="uid://d1llrvl45oeo4" path="res://Assets/Scenes/Subs/bulb.tscn" id="1_jcja2"]
 [ext_resource type="Script" uid="uid://chtyq85k23qbo" path="res://Assets/Scripts/game.gd" id="1_xi5os"]
+[ext_resource type="Texture2D" uid="uid://dtev72ay4484e" path="res://Assets/Images/Sprites/Bulb shattered.png" id="2_cmfhw"]
 [ext_resource type="PackedScene" uid="uid://ie7ywvh22a8n" path="res://Assets/Scenes/Subs/shop.tscn" id="3_3i1he"]
+[ext_resource type="Texture2D" uid="uid://7kxxuvdd6utg" path="res://Assets/Images/Sprites/Bulb shatter particle.png" id="3_es36y"]
 
 [node name="Game" type="Node" unique_id=1502968165]
 script = ExtResource("1_xi5os")
 
+[node name="Shattered Bulb" type="TextureButton" parent="." unique_id=1921311204]
+offset_left = 405.195
+offset_top = 19.945
+offset_right = 1173.1951
+offset_bottom = 1043.945
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("2_cmfhw")
+flip_v = true
+
+[node name="Shatter Piece" type="Sprite2D" parent="Shattered Bulb" unique_id=9663189]
+position = Vector2(384.58, 589.53)
+rotation = -0.17453292
+texture = ExtResource("3_es36y")
+flip_v = true
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Shattered Bulb" unique_id=1505532243]
+position = Vector2(121.609985, 802.11)
+emitting = false
+amount = 1
+texture = ExtResource("3_es36y")
+lifetime = 5.0
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(0.97, 2000)
+spread = 180.0
+initial_velocity_min = 1000.0
+initial_velocity_max = 1000.0
+angular_velocity_min = 100.0
+angular_velocity_max = 120.0
+angle_min = -90.0
+angle_max = -90.0
+scale_amount_min = 0.6
+scale_amount_max = 0.6
+
 [node name="Bulb" parent="." unique_id=1962023039 instance=ExtResource("1_jcja2")]
+visible = false
 offset_left = -356.0
 offset_top = -314.0
 offset_right = 924.0
@@ -15,8 +55,16 @@ offset_bottom = 966.0
 scale = Vector2(0.5, 0.5)
 
 [node name="Shop" parent="." unique_id=685317737 instance=ExtResource("3_3i1he")]
-visible = false
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=737152391]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.051970966, 0.05197096, 0.05197095, 1)
+
+[connection signal="pressed" from="Shattered Bulb" to="." method="_on_shattered_bulb_pressed"]
 [connection signal="button_down" from="Bulb" to="Bulb" method="_on_button_down"]
 [connection signal="button_up" from="Bulb" to="Bulb" method="_on_button_up"]
 [connection signal="mouse_entered" from="Bulb" to="Bulb" method="_on_mouse_entered"]

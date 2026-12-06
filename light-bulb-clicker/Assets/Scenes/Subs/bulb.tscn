@@ -22,16 +22,17 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="Animation_0hxse"]
 resource_name = "idle"
 loop_mode = 2
+capture_included = true
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/path = NodePath(".:rotation")
-tracks/0/interp = 2
+tracks/0/interp = 4
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
+"times": PackedFloat32Array(0.25, 0.75),
 "transitions": PackedFloat32Array(1, 1),
-"update": 0,
+"update": 2,
 "values": [0.08726646259971647, -0.08726646259971647]
 }
 
