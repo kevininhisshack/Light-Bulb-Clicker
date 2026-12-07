@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://d36xnba6ntg2p"]
+
+[ext_resource type="Script" uid="uid://bhaj5wpbjyxir" path="res://Assets/Scripts/shop_item.gd" id="1_rj6p2"]
+[ext_resource type="Texture2D" uid="uid://dldft8ovhiyc" path="res://Assets/Images/Sprites/icon.svg" id="2_kvujg"]
+[ext_resource type="AudioStream" uid="uid://eactlfxbq7w8" path="res://Assets/Audio/SFX/damage.mp3" id="3_s16di"]
+
+[node name="Item" type="Panel" unique_id=693587538]
+offset_right = 8.0
+offset_bottom = 8.0
+size_flags_horizontal = 2
+size_flags_vertical = 4
+offset_transform_enabled = true
+script = ExtResource("1_rj6p2")
+shown = true
+price = 6
+item_name = "bombo"
+img = ExtResource("2_kvujg")
+purchase_sfx = ExtResource("3_s16di")
+
+[node name="Label" type="Label" parent="." unique_id=924917063]
+layout_mode = 1
+offset_right = 105.0
+offset_bottom = 23.0
+offset_transform_enabled = true
+text = "capcott sucks"
