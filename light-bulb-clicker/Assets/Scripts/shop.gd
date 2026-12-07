@@ -1,5 +1,8 @@
 extends Control
 
+# current goal : coding shop items
+
+
 var displayed := false
 
 func _ready() -> void:
