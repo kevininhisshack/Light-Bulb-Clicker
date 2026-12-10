@@ -4,7 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://dldft8ovhiyc" path="res://Assets/Images/Sprites/icon.svg" id="2_kvujg"]
 [ext_resource type="AudioStream" uid="uid://eactlfxbq7w8" path="res://Assets/Audio/SFX/damage.mp3" id="3_s16di"]
 
-[node name="Item" type="Panel" unique_id=693587538]
+[node name="Item" type="Control" unique_id=444340354]
+layout_mode = 3
+anchors_preset = 0
 offset_right = 8.0
 offset_bottom = 8.0
 size_flags_horizontal = 2
