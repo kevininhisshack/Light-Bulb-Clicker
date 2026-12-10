@@ -1,11 +1,27 @@
 [gd_scene format=3 uid="uid://ie7ywvh22a8n"]
 
 [ext_resource type="Script" uid="uid://bneknevlgr1yb" path="res://Assets/Scripts/shop.gd" id="1_xgj36"]
+[ext_resource type="Texture2D" uid="uid://dkvvj74mjksq6" path="res://Assets/Images/Sprites/toolbox-red shop.png" id="2_5luvf"]
+[ext_resource type="PackedScene" uid="uid://d36xnba6ntg2p" path="res://Assets/Scenes/Subs/shop item.tscn" id="3_4sp5v"]
+[ext_resource type="Texture2D" uid="uid://38kqx887bnwo" path="res://Assets/Images/Sprites/Bulb off.png" id="4_wr707"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xgj36"]
+texture = ExtResource("2_5luvf")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 content_margin_top = 5.0
 content_margin_bottom = 5.0
 bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5luvf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_72vac"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4sp5v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wr707"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hxf55"]
 
 [sub_resource type="Animation" id="Animation_v745b"]
 length = 0.001
@@ -35,7 +51,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(-0.033333335, 0.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(330, 0), Vector2(870, 0)]
+"values": [Vector2(90, 0), Vector2(550, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_5luvf"]
@@ -51,7 +67,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(870, 0), Vector2(330, 0)]
+"values": [Vector2(550, 0), Vector2(90, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_5luvf"]
@@ -67,7 +83,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 550.0
-offset_right = 232.0
+offset_right = 231.99951
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_xgj36")
@@ -80,20 +96,23 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -550.0
+offset_left = -859.0
 offset_top = -324.0
+offset_right = -309.0
 offset_bottom = 324.0
 grow_horizontal = 0
 grow_vertical = 2
+scale = Vector2(2, 1)
+theme_override_styles/panel = SubResource("StyleBoxTexture_xgj36")
 
 [node name="VScrollBar" type="VScrollBar" parent="Panel" unique_id=86372063]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 500.0
+offset_left = 530.0
 offset_top = 3.0
-offset_right = 500.0
+offset_right = 530.0
 offset_bottom = -484.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -106,13 +125,21 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -474.0
-offset_top = 4.25
-offset_right = -536.0
+offset_left = -149.99976
+offset_top = 63.5
+offset_right = -487.49976
 offset_bottom = -0.25
 grow_horizontal = 2
 grow_vertical = 2
 columns = 2
+
+[node name="Spare Bulb" parent="Panel/VScrollBar/Items" unique_id=444340354 instance=ExtResource("3_4sp5v")]
+layout_mode = 2
+panel_color = Color(0.50905627, 0.45299077, 0.14358428, 1)
+price = 0
+item_name = &"Spare Bulb"
+item_desc = "A Spare Bulb."
+display_img = ExtResource("4_wr707")
 
 [node name="Shop Button" type="Button" parent="." unique_id=1485345975]
 unique_name_in_owner = true
@@ -122,14 +149,20 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -262.0
-offset_top = -78.0
-offset_right = -138.00171
-offset_bottom = -15.0
+offset_left = 177.0
+offset_top = -420.0
+offset_right = 300.9983
+offset_bottom = -357.0
 grow_horizontal = 2
 grow_vertical = 0
+rotation = 1.5707964
+scale = Vector2(1.5, 1.5)
 theme_override_font_sizes/font_size = 40
-text = "Shop"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5luvf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_72vac")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4sp5v")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_wr707")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hxf55")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2136846783]
 libraries/ = SubResource("AnimationLibrary_5luvf")

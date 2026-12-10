@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://d36xnba6ntg2p"]
+
+[ext_resource type="Script" uid="uid://bhaj5wpbjyxir" path="res://Assets/Scripts/shop_item.gd" id="1_rj6p2"]
+[ext_resource type="Texture2D" uid="uid://c8pbg4nnw4ajx" path="res://Assets/Images/Other/shop item place holder.png" id="2_kn658"]
+
+[node name="Item" type="Control" unique_id=444340354]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+size_flags_horizontal = 2
+size_flags_vertical = 4
+offset_transform_enabled = true
+script = ExtResource("1_rj6p2")
+shown = true
+panel_color = Color(0.28098455, 0, 0.011166936, 1)
+price = 1000
+item_name = &"hi"
+item_desc = "barry is the tuffiest tuff tuff"
+
+[node name="Panel" type="ColorRect" parent="." unique_id=1551659803]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 120)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -60.0
+offset_right = 50.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.019607844, 0.1254902, 1)
+
+[node name="Labels" type="VBoxContainer" parent="Panel" unique_id=773455261]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 5.0
+offset_top = 65.0
+offset_right = 74.0
+offset_bottom = 115.0
+
+[node name="Name Label" type="Label" parent="Panel/Labels" unique_id=924917063]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.7792914, 0.7792914, 0.7792913, 1)
+theme_override_font_sizes/font_size = 10
+text = "capcott is cool"
+
+[node name="Desc Label" type="Label" parent="Panel/Labels" unique_id=1270631607]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(10, 10)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.7792914, 0.7792914, 0.7792913, 1)
+theme_override_font_sizes/font_size = 6
+text = "barry is SO cool"
+
+[node name="Price Label" type="Label" parent="Panel/Labels" unique_id=1696857666]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.7792914, 0.7792914, 0.7792913, 1)
+theme_override_font_sizes/font_size = 12
+text = "nate is cool"
+
+[node name="Display Image" type="TextureRect" parent="Panel" unique_id=1231324803]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 20.0
+offset_top = 5.0
+offset_right = 420.0
+offset_bottom = 405.0
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_kn658")
+
+[node name="Purchase SFX" type="AudioStreamPlayer" parent="." unique_id=1098058749]
+unique_name_in_owner = true

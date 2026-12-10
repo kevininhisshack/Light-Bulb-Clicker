@@ -27,5 +27,5 @@ func _on_shattered_bulb_pressed() -> void:
 		await get_tree().create_timer(3).timeout
 		$"Bulb Particle".queue_free()
 		var shop_tween := create_tween()
-		shop_tween.tween_property(shop , "position" , Vector2(868 , 0) , 1.0)
+		shop_tween.tween_property(shop , "position" , Vector2(550 , 0) , 1.0)
 		await get_tree().create_timer(3).timeout
