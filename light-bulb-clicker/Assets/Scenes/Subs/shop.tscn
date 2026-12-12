@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dkvvj74mjksq6" path="res://Assets/Images/Sprites/toolbox-red shop.png" id="2_5luvf"]
 [ext_resource type="PackedScene" uid="uid://d36xnba6ntg2p" path="res://Assets/Scenes/Subs/shop item.tscn" id="3_4sp5v"]
 [ext_resource type="Texture2D" uid="uid://38kqx887bnwo" path="res://Assets/Images/Sprites/Bulb off.png" id="4_wr707"]
+[ext_resource type="Texture2D" uid="uid://dldft8ovhiyc" path="res://Assets/Images/Sprites/icon.svg" id="5_wr707"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xgj36"]
 texture = ExtResource("2_5luvf")
@@ -12,6 +13,10 @@ texture = ExtResource("2_5luvf")
 content_margin_top = 5.0
 content_margin_bottom = 5.0
 bg_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5luvf"]
 
@@ -112,7 +117,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 530.0
 offset_top = 3.0
-offset_right = 530.0
+offset_right = 20.000244
 offset_bottom = -484.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -125,21 +130,33 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -149.99976
-offset_top = 63.5
-offset_right = -487.49976
-offset_bottom = -0.25
+offset_left = -200.0
+offset_top = 3.25
+offset_right = -36.000244
+offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 columns = 2
 
 [node name="Spare Bulb" parent="Panel/VScrollBar/Items" unique_id=444340354 instance=ExtResource("3_4sp5v")]
+custom_minimum_size = Vector2(100, 120)
 layout_mode = 2
-panel_color = Color(0.50905627, 0.45299077, 0.14358428, 1)
+size_flags_vertical = 2
+panel_color = Color(0.2977215, 0.061741464, 0.044079497, 1)
 price = 0
 item_name = &"Spare Bulb"
 item_desc = "A Spare Bulb."
 display_img = ExtResource("4_wr707")
+
+[node name="Spare Bulb2" parent="Panel/VScrollBar/Items" unique_id=230832648 instance=ExtResource("3_4sp5v")]
+custom_minimum_size = Vector2(100, 120)
+layout_mode = 2
+size_flags_vertical = 2
+panel_color = Color(0.29803923, 0.0627451, 0.043137256, 1)
+price = 50
+item_name = &"Spare Bulb"
+item_desc = "A Spare Bulb."
+display_img = ExtResource("5_wr707")
 
 [node name="Shop Button" type="Button" parent="." unique_id=1485345975]
 unique_name_in_owner = true

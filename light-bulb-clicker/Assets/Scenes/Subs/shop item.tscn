@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c8pbg4nnw4ajx" path="res://Assets/Images/Other/shop item place holder.png" id="2_kn658"]
 
 [node name="Item" type="Control" unique_id=444340354]
+custom_minimum_size = Vector2(100, 120)
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -12,7 +13,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(5, 5)
+scale = Vector2(10, 10)
 size_flags_horizontal = 2
 size_flags_vertical = 4
 offset_transform_enabled = true
@@ -25,7 +26,6 @@ item_desc = "barry is the tuffiest tuff tuff"
 
 [node name="Panel" type="ColorRect" parent="." unique_id=1551659803]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(100, 120)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
