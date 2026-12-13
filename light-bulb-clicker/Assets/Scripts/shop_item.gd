@@ -13,7 +13,7 @@ extends Control
 @export var panel_color := Color(0.0, 0.02, 0.125)
 @export_range(0 , 1000000) var price := 0
 @export var item_name := self.name
-@export var item_desc := "i'm a cool item"
+@export_multiline() var item_desc := "i'm a cool item"
 @export var display_img := preload("res://Assets/Images/Other/shop item place holder.png")
 @export var purchase_sfx := preload("res://Assets/Audio/SFX/item purchase.mp3")
 
