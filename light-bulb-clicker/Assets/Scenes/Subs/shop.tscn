@@ -3,8 +3,6 @@
 [ext_resource type="Script" uid="uid://bneknevlgr1yb" path="res://Assets/Scripts/shop.gd" id="1_xgj36"]
 [ext_resource type="Texture2D" uid="uid://dkvvj74mjksq6" path="res://Assets/Images/Sprites/toolbox-red shop.png" id="2_5luvf"]
 [ext_resource type="PackedScene" uid="uid://d36xnba6ntg2p" path="res://Assets/Scenes/Subs/shop item.tscn" id="3_4sp5v"]
-[ext_resource type="Texture2D" uid="uid://38kqx887bnwo" path="res://Assets/Images/Sprites/Bulb off.png" id="4_wr707"]
-[ext_resource type="Texture2D" uid="uid://dldft8ovhiyc" path="res://Assets/Images/Sprites/icon.svg" id="5_wr707"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xgj36"]
 texture = ExtResource("2_5luvf")
@@ -146,7 +144,6 @@ panel_color = Color(0.11424824, 0.011492729, 0.0074239546, 1)
 price = 0
 item_name = &"Spare Bulb"
 item_desc = "A Spare Bulb."
-display_img = ExtResource("4_wr707")
 
 [node name="Spare Bulb2" parent="Panel/VScrollBar/Items" unique_id=230832648 instance=ExtResource("3_4sp5v")]
 layout_mode = 2
@@ -156,7 +153,6 @@ panel_color = Color(0.11372549, 0.011764706, 0.007843138, 1)
 price = 50
 item_name = &"Spare Bulb"
 item_desc = "A Spare Bulb."
-display_img = ExtResource("5_wr707")
 
 [node name="Shop Button" type="Button" parent="." unique_id=1485345975]
 unique_name_in_owner = true
